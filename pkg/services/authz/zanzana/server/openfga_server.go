@@ -29,7 +29,7 @@ import (
 func NewOpenFGAServer(cfg setting.ZanzanaServerSettings, store storage.OpenFGADatastore) (*server.Server, error) {
 	logger := log.New("openfga.server")
 
-	opts := []server.OpenFGAServiceV1Option{
+	opts := []server.OpenFGAServiceV1Option{ //nolint:prealloc
 		server.WithDatastore(store),
 		server.WithLogger(zlogger.New(logger)),
 
@@ -218,7 +218,6 @@ func NewOpenFGAHttpServer(cfg setting.ZanzanaServerSettings, grpcSrv grpcserver.
 	}
 
 	muxOpts := []runtime.ServeMuxOption{
-		runtime.WithDisableHTTPMethodOverride(),
 		runtime.WithForwardResponseOption(httpmiddleware.HTTPResponseModifier),
 		runtime.WithErrorHandler(func(c context.Context,
 			sr *runtime.ServeMux, mm runtime.Marshaler, w http.ResponseWriter, r *http.Request, e error) {
